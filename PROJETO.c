@@ -205,6 +205,12 @@ int main() {
 
                     printf("Digite a nova pressao diatolica (Atual: %.d) :\n ",diastolica[pos]);
                     scanf("%d",&diastolica[pos]);
+                    
+                    printf("Digite a nova data de nascimento (Atual: %d %d %d) - Formato DD MM AAAA:\n", dia[pos], mes[pos], ano[pos]);
+                    scanf("%d %d %d", &dia[pos], &mes[pos], &ano[pos]);
+
+                    printf("Digite a nova glicemia em jejum (Atual: %.2f) :\n", glicemia[pos]);
+                    scanf("%f", &glicemia[pos]);
 
                 }else{
                     printf("\n Paciente nao encontrado \n");
