@@ -18,7 +18,7 @@ int main() {
 
     do{
         printf("\n=---Menu da clinica---=\n");
-        printf("1.Cadastrar pacientes\n");
+        printf("1.Cadastrar novo paciente\n");
         printf("2.Bucar paciente\n");
         printf("3.Deletar paciente\n");
         printf("4.Modificar dado(s) de paciente\n");
