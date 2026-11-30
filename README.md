@@ -1,40 +1,56 @@
-# Sistema de Triagem Clínica - C.R.U.D em C
+# Sistema de Triagem Clínica — CRUD com TAD e Lista Encadeada em C
 
-##  Sobre o Projeto
-Este projeto é um sistema de gerenciamento de pacientes (crud) desenvolvido em C. Ele foi construído com foco em lógica estruturada, utilizando vetores paralelos e estruturas de repetição e condição (sem o uso de bibliotecas avançadas ou strings).
+## Sobre o Projeto
+Este projeto é um sistema de gerenciamento e triagem de pacientes desenvolvido em linguagem C, refatorado de um modelo monolítico com vetores estáticos para uma arquitetura modular baseada em **Tipo Abstrato de Dados (TAD)** e **Lista Encadeada Simples**.
 
-O sistema não apenas armazena dados, mas também gera laudos médicos automatizados com base nas informações inseridas, emitindo alertas visuais de saúde.
+A estrutura separa a interface pública (`paciente.h`), a implementação encapsulada com alocação dinâmica de memória (`paciente.c`) e a camada de interação com o usuário (`main.c`), ocultando os ponteiros internos e eliminando o limite fixo de cadastros. Além do armazenamento dinâmico, o sistema gera laudos clínicos automatizados com indicadores de saúde.
 
-##  Funcionalidades
-*   **Cadastrar Paciente:** Cadastro numérico completo (ID, Peso, Altura, Pressão Sistólica e Diastólica) com validação de ID único (impede IDs duplicados).
-*   **Buscar e Listar:** Exibe os dados dos pacientes cadastrados, incluindo:
-    *   Cálculo automático do **IMC** e classificação (Baixo Peso, Peso Normal, Excesso, Obesidade, Obesidade Extrema).
-    *   Classificação da **Pressão Arterial** com sistema de bandeiras (Normal, Pré-Hipertensão, Hipertensão).
-    *   Cálculo da **Idade** processado dinamicamente através da data de nascimento.
-    *   Classificação da **Glicemia** (Hipoglicemia, Glicemia Normal, Pré-diabetes, Possível diabetes).
-*   **Deletar Paciente:** Remoção lógica do sistema realocando o último paciente da lista para a posição deletada, otimizando o uso dos vetores.
-*   **Alterar Dado do Paciente:** Permitir localizar um paciente pelo ID e sobrescrever suas informações de saúde(Peso, Altura e Pressão), recalculando o IMC e a classificação de presssão na próxima.
-*   **Proteção de Limites:** O sistema impede o cadastro além da capacidade máxima estipulada (3 pacientes).
+## Estrutura do Projeto
+- **`paciente.h`:** Interface pública do TAD, contendo a definição da `struct Paciente`, o ponteiro opaco `Lista*` e os protótipos das operações.
+- **`paciente.c`:** Implementação interna dos nós encadeados (`struct no`), gerenciamento de memória dinâmica (`malloc` e `free`), regras de triagem clínica e operações de CRUD.
+- **`main.c`:** Menu interativo no terminal e leitura dos dados de entrada.
 
-##  Ambiente de Desenvolvimento e Extensões
-O código foi desenvolvido e testado no **Visual Studio Code**, com o compilador GCC configurado através do pacote **MSYS2**.
+## Funcionalidades
+- **Cadastrar Novo Paciente:** Alocação dinâmica de um novo nó na lista encadeada com validação de ID único (impede cadastros duplicados) e capacidade ilimitada conforme a memória disponível.
+- **Buscar Paciente por ID:** Localiza um paciente específico na lista e exibe sua ficha clínica individual.
+- **Listar Todos os Pacientes:** Percorre a lista encadeada exibindo o laudo completo de cada paciente cadastrado:
+  - Cálculo automático do **IMC** e classificação (*Baixo Peso*, *Peso Normal*, *Excesso de Peso*, *Obesidade*, *Obesidade Extrema*).
+  - Classificação da **Pressão Arterial** com sistema de bandeiras (*Normal: bandeira verde*, *Pré-Hipertensão: bandeira amarela*, *Hipertensão: bandeira vermelha*).
+  - Cálculo dinâmico da **Idade** a partir da data de nascimento.
+  - Classificação da **Glicemia em Jejum** (*Hipoglicemia*, *Glicemia Normal*, *Pré-diabetes*, *Possível diabetes*).
+- **Deletar Paciente:** Remove o nó correspondente ao ID informado, religa os ponteiros da lista e libera a memória alocada com `free`.
+- **Modificar Dados do Paciente:** Busca o registro pelo ID e atualiza os dados clínicos (peso, altura, pressão, data de nascimento e glicemia), recalculando os indicadores na próxima consulta.
+- **Liberação Segura de Memória:** Ao encerrar o programa, a função `destruir_lista` percorre e libera todos os nós alocados na *heap*.
 
-Para garantir a melhor experiência de desenvolvimento e execução, as seguintes extensões do VS Code foram utilizadas:
-*   **C/C++ Extension Pack (Microsoft):** Suporte base para a linguagem.
-*   **Code Runner (Jun Han):** Responsável por executar o código de forma rápida e prática.
-*   **Error Lens (Alexander):** Auxilia na detecção de erros de sintaxe em tempo real.
-*   **Better Comments (Aaron Bond):** Para marcações estruturadas no código.
+## Ambiente de Desenvolvimento
+O código foi desenvolvido e testado no **Visual Studio Code** em ambiente Windows, utilizando o compilador **GCC** (via pacote **MSYS2**).
 
-**Configuração Importante:** O Code Runner foi configurado especificamente para rodar o programa no **Terminal** integrado do VS Code (opção `Run In Terminal`), e não na aba "Saída", permitindo a interação correta com a função `scanf`.
+## Como Compilar e Executar
+Como o projeto é dividido em múltiplos arquivos (`.h` e `.c`), a compilação deve ser feita pelo terminal integrado do VS Code (`Ctrl + '`) integrando os dois arquivos-fonte:
 
-##  Como Executar o Projeto
+1. **Compile o projeto:**
+   ```bash
+   gcc main.c paciente.c -o clinica
+   ```
 
-1. Abra o arquivo principal `.c` no Visual Studio Code.
-2. Certifique-se de que o terminal integrado esteja limpo.
-3. Utilize os seguintes atalhos configurados pelo Code Runner:
-   * **Para Iniciar/Executar o código:** Pressione `Ctrl + Alt + N`
-   * **Para Parar a execução (Forçar parada):** Pressione `Ctrl + Alt + M`
-4. Interaja com o menu numérico diretamente pelo terminal.
+2. **Execute o programa:**
+   - **No Windows (PowerShell / CMD):**
+     ```powershell
+     .\clinica.exe
+     ```
+   - **No Linux / macOS:**
+     ```bash
+     ./clinica
+     ```
+
+3. Interaja com o menu numérico (opções `1` a `6`) diretamente pelo terminal.
 
 ---
-**Desenvolvido por: Adrean, Paloma e Vinicius**
+
+## Equipe — Universidade Federal do Maranhão (UFMA)
+
+| Nome Completo | Curso | Matrícula |
+| :--- | :--- | :--- |
+| **Adrean Israel Alves de Oliveira** | Ciência e Tecnologia (CCET/UFMA) | `20250037310` |
+| **Jeisyely Paloma de Andrade Cunha** | Engenharia Ambiental e Sanitária (CCET/UFMA) | `20240000853` |
+| **Ricardo Vinicius Penha Cateb** | Ciência e Tecnologia (CCET/UFMA) | `20260045899` |
