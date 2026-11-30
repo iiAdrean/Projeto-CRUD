@@ -58,6 +58,7 @@ int main(void) {
                 }
             }
         }
+
         else if (opcao == 2) {
             if (lista_vazia(clinica)) {
                 printf("\nNao ha pacientes cadastrados.\n");
@@ -74,6 +75,7 @@ int main(void) {
                 }
             }
         }
+
         else if (opcao == 3) {
             listar_pacientes(clinica);
         }
@@ -92,6 +94,7 @@ int main(void) {
                 }
             }
         }
+
         else if (opcao == 5) {
             if (lista_vazia(clinica)) {
                 printf("\nNao ha pacientes cadastrados para modificar.\n");
@@ -113,6 +116,7 @@ int main(void) {
                 }
             }
         }
+        
         else if (opcao == 6) {
             printf("\nLiberando memoria e saindo do sistema... Ate logo!\n");
         }

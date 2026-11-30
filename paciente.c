@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include "paciente.h"
 
-/* Estrutura interna do no (encapsulada, invisivel fora deste arquivo) */
 typedef struct no {
     Paciente dados;
     struct no *prox;
